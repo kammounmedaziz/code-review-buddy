@@ -1,0 +1,41 @@
+{
+  "name": "code-review-buddy",
+  "version": "0.1.0",
+  "description": "An AI-powered code review CLI that analyzes staged Git changes, detects bugs, security issues, and suggests improvements before committing.",
+  "type": "module",
+  "main": "src/cli.js",
+  "bin": {
+    "code-review-buddy": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "dev": "node src/cli.js",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "ai",
+    "code-review",
+    "cli",
+    "developer-tools",
+    "git",
+    "code-quality",
+    "openai",
+    "groq",
+    "qwen",
+    "review-buddy"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.8",
+    "boxen": "^7.1.1",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.5",
+    "inquirer": "^9.2.15",
+    "ora": "^7.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
