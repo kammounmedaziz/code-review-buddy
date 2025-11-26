@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Run Code Review Buddy CLI before committing
+echo "🛡 Running Code Review Buddy..."
+
+# Run the CLI
+code-review-buddy
+
+# Check exit code
+if [ $? -ne 0 ]; then
+  echo "❌ Code Review Buddy failed. Commit aborted."
+  exit 1
+fi
+
+# Allow commit if CLI succeeds
+exit 0
