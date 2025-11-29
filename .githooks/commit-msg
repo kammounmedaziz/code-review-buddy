@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+
+import fs from "fs";
+import path from "path";
+import { getStagedDiff } from "../src/git.js";
+import { analyzeReview } from "../src/analysis.js";
+import { generateCommitMessage } from "../src/ai.js";
+
+const commitMsgFile = process.argv[2];
+
+async function main() {
+  if (!fs.existsSync(commitMsgFile)) {
+    console.error("Commit message file not found.");
+    process.exit(1);
+  }
+
+  console.log("\n🛠 Code Review Buddy Hook: analyzing staged changes...\n");
+
+  // 1️⃣ Get staged diff
+  const diff = getStagedDiff();
+
+  // 2️⃣ AI code review
+  let review;
+  try {
+    review = await analyzeReview(diff);
+  } catch (err) {
+    console.error("❌ Error analyzing code:", err);
+    process.exit(1);
+  }
+
+  // 3️⃣ Optional: print issues
+  if (review.issues.length > 0) {
+    console.log("⚠ Issues found by Code Review Buddy:");
+    review.issues.forEach((i, idx) => {
+      console.log(`${idx + 1}. ${i.title} (File: ${i.file}, Line: ${i.line})`);
+      console.log(`   Suggestion: ${i.suggestion}\n`);
+    });
+  } else {
+    console.log("✅ No issues detected!");
+  }
+
+  // 4️⃣ Generate AI commit message
+  let message;
+  try {
+    message = await generateCommitMessage(diff);
+  } catch (err) {
+    console.error("❌ Error generating commit message:", err);
+    process.exit(1);
+  }
+
+  // 5️⃣ Write AI commit message to the commit file
+  fs.writeFileSync(commitMsgFile, message, "utf-8");
+  console.log(`\n💡 Commit message set by AI: "${message}"\n`);
+}
+
+main();
